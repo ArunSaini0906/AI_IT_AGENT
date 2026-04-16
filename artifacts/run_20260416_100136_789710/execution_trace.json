@@ -1,0 +1,12 @@
+[
+  {
+    "step_id": "login",
+    "kind": "login",
+    "description": "Open the admin panel and log in with the admin credentials.",
+    "status": "failed",
+    "details": {
+      "error": "Browser action failed after retries: wait for heading Dashboard"
+    },
+    "screenshot": "artifacts\\run_20260416_100136_789710\\screenshots\\failed_step.png"
+  }
+]

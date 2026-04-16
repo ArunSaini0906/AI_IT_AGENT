@@ -1,0 +1,98 @@
+{
+  "parsed_instruction": {
+    "raw_instruction": "create user alice.wong@company.com and assign enterprise license",
+    "parser_source": "rules",
+    "reasoning_summary": [
+      "Detected a user creation request from the create/provision wording.",
+      "Detected a request to assign the enterprise license."
+    ],
+    "actions": [
+      {
+        "task": "create_user",
+        "email": "alice.wong@company.com",
+        "name": "Alice Wong",
+        "license_type": null
+      },
+      {
+        "task": "assign_license",
+        "email": "alice.wong@company.com",
+        "name": null,
+        "license_type": "enterprise"
+      }
+    ]
+  },
+  "planning_notes": [
+    "Detected a user creation request from the create/provision wording.",
+    "Detected a request to assign the enterprise license.",
+    "Before creating alice.wong@company.com, the agent will search the Users page so it can skip creation if the user already exists.",
+    "The agent will confirm that alice.wong@company.com exists in the Users page before assigning a license."
+  ],
+  "steps": [
+    {
+      "step_id": "login",
+      "kind": "login",
+      "description": "Open the admin panel and log in with the admin credentials.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_create_user_if_missing",
+      "kind": "create_user_if_missing",
+      "description": "Create alice.wong@company.com only if the user does not already exist.",
+      "payload": {
+        "email": "alice.wong@company.com",
+        "name": "Alice Wong"
+      }
+    },
+    {
+      "step_id": "action_2_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_2_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_2_ensure_user_exists",
+      "kind": "ensure_user_exists",
+      "description": "Stop if alice.wong@company.com does not exist.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_2_navigate_licenses",
+      "kind": "navigate_licenses",
+      "description": "Navigate to the Licenses page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_2_assign_license",
+      "kind": "assign_license",
+      "description": "Assign the enterprise license to alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com",
+        "license_type": "enterprise"
+      }
+    }
+  ]
+}

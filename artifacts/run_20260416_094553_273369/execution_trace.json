@@ -1,0 +1,56 @@
+[
+  {
+    "step_id": "login",
+    "kind": "login",
+    "description": "Open the admin panel and log in with the admin credentials.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Login successful."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_094553_273369\\screenshots\\01_login.png"
+  },
+  {
+    "step_id": "action_1_navigate_users",
+    "kind": "navigate_users",
+    "description": "Navigate to the Users page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_094553_273369\\screenshots\\02_navigate_users.png"
+  },
+  {
+    "step_id": "action_1_search_user",
+    "kind": "search_user",
+    "description": "Search the Users page for john@company.com.",
+    "status": "completed",
+    "details": {
+      "email": "john@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_094553_273369\\screenshots\\03_search_user.png"
+  },
+  {
+    "step_id": "action_1_ensure_user_exists",
+    "kind": "ensure_user_exists",
+    "description": "Stop if john@company.com does not exist.",
+    "status": "completed",
+    "details": {
+      "email": "john@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_094553_273369\\screenshots\\04_ensure_user_exists.png"
+  },
+  {
+    "step_id": "action_1_reset_password",
+    "kind": "reset_password",
+    "description": "Reset the password for john@company.com.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Password reset for john@company.com. New password: Reset60d846!"
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_094553_273369\\screenshots\\05_reset_password.png"
+  }
+]

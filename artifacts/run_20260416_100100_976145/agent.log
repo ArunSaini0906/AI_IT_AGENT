@@ -1,0 +1,12 @@
+[INFO] Instruction: reset password for maria.demo@company.com
+[INFO] Parser source: rules
+[INFO] Parsed actions: reset_password(maria.demo@company.com)
+[INFO] Step 1/5: Open the admin panel and log in with the admin credentials.
+[INFO] Logging in
+[INFO] Step 2/5: Navigate to the Users page.
+[INFO] Navigating to Users page
+[INFO] Step 3/5: Search the Users page for maria.demo@company.com.
+[INFO] Searching for user maria.demo@company.com
+[INFO] Step 4/5: Stop if maria.demo@company.com does not exist.
+[INFO] Step 5/5: Reset the password for maria.demo@company.com.
+[INFO] Resetting password for maria.demo@company.com

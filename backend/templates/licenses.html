@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Licenses | Mock IT Admin Panel{% endblock %}
+
+{% block content %}
+<section class="split-layout">
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">License Management</p>
+                <h2>License Management</h2>
+            </div>
+        </div>
+        <form method="post" class="form-grid" aria-label="Assign license form">
+            <div class="field">
+                <label for="license-email">User Email</label>
+                <input id="license-email" name="email" type="email" required>
+            </div>
+            <div class="field">
+                <label for="license-type">License Type</label>
+                <select id="license-type" name="license_type" required>
+                    {% for license_name in available_licenses %}
+                    <option value="{{ license_name }}">{{ license_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="primary-button">Assign License</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Assignments</p>
+                <h2>Assigned licenses</h2>
+            </div>
+        </div>
+
+        <form method="get" class="search-form" aria-label="Search licenses form">
+            <div class="field grow">
+                <label for="search-licenses">Search Licenses</label>
+                <input id="search-licenses" name="q" type="text" value="{{ query }}" placeholder="Search by email, name, or license">
+            </div>
+            <button type="submit" class="secondary-button">Search</button>
+        </form>
+
+        <div class="table-wrap">
+            <table aria-label="Assigned licenses table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>License</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+                        <td>{{ assignment.email }}</td>
+                        <td>{{ assignment.user.name }}</td>
+                        <td>{{ assignment.license_type }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No matching license assignments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Mock IT Admin Panel{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div>
+        <p class="eyebrow">Home</p>
+        <h2>Dashboard</h2>
+        <p class="helper-text">Navigate to user and license workflows from here.</p>
+    </div>
+    <div class="cta-row">
+        <a class="primary-button link-button" href="{{ url_for('users') }}">Go to Users page</a>
+        <a class="secondary-button link-button" href="{{ url_for('licenses') }}">Go to Licenses page</a>
+    </div>
+</section>
+
+<section class="stats-grid" aria-label="Dashboard summary">
+    <article class="stat-card">
+        <span class="stat-label">Users</span>
+        <strong>{{ user_count }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Licenses</span>
+        <strong>{{ license_count }}</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Snapshot</p>
+            <h3>Recent users</h3>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table aria-label="Recent users table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Password</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in recent_users %}
+                <tr>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.password }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No users created yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

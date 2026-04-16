@@ -1,0 +1,20 @@
+[INFO] Instruction: create user maria.demo@company.com and assign pro license
+[INFO] Parser source: rules
+[INFO] Parsed actions: create_user(maria.demo@company.com), assign_license(maria.demo@company.com)
+[INFO] Step 1/9: Open the admin panel and log in with the admin credentials.
+[INFO] Logging in
+[INFO] Step 2/9: Navigate to the Users page.
+[INFO] Navigating to Users page
+[INFO] Step 3/9: Search the Users page for maria.demo@company.com.
+[INFO] Searching for user maria.demo@company.com
+[INFO] Step 4/9: Create maria.demo@company.com only if the user does not already exist.
+[INFO] Creating user maria.demo@company.com
+[INFO] Step 5/9: Navigate to the Users page.
+[INFO] Navigating to Users page
+[INFO] Step 6/9: Search the Users page for maria.demo@company.com.
+[INFO] Searching for user maria.demo@company.com
+[INFO] Step 7/9: Stop if maria.demo@company.com does not exist.
+[INFO] Step 8/9: Navigate to the Licenses page.
+[INFO] Navigating to Licenses page
+[INFO] Step 9/9: Assign the pro license to maria.demo@company.com.
+[INFO] Assigning pro license to maria.demo@company.com

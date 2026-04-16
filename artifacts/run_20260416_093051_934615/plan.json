@@ -1,0 +1,59 @@
+{
+  "parsed_instruction": {
+    "raw_instruction": "reset password for alice.wong@company.com",
+    "parser_source": "rules",
+    "reasoning_summary": [
+      "Detected a password reset request."
+    ],
+    "actions": [
+      {
+        "task": "reset_password",
+        "email": "alice.wong@company.com",
+        "name": null,
+        "license_type": null
+      }
+    ]
+  },
+  "planning_notes": [
+    "Detected a password reset request.",
+    "The agent will search for alice.wong@company.com before attempting a password reset."
+  ],
+  "steps": [
+    {
+      "step_id": "login",
+      "kind": "login",
+      "description": "Open the admin panel and log in with the admin credentials.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_ensure_user_exists",
+      "kind": "ensure_user_exists",
+      "description": "Stop if alice.wong@company.com does not exist.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_reset_password",
+      "kind": "reset_password",
+      "description": "Reset the password for alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    }
+  ]
+}

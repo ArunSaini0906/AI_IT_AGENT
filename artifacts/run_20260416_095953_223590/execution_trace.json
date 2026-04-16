@@ -1,0 +1,95 @@
+[
+  {
+    "step_id": "login",
+    "kind": "login",
+    "description": "Open the admin panel and log in with the admin credentials.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Login successful."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\01_login.png"
+  },
+  {
+    "step_id": "action_1_navigate_users",
+    "kind": "navigate_users",
+    "description": "Navigate to the Users page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\02_navigate_users.png"
+  },
+  {
+    "step_id": "action_1_search_user",
+    "kind": "search_user",
+    "description": "Search the Users page for maria.demo@company.com.",
+    "status": "completed",
+    "details": {
+      "email": "maria.demo@company.com",
+      "exists": false
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\03_search_user.png"
+  },
+  {
+    "step_id": "action_1_create_user_if_missing",
+    "kind": "create_user_if_missing",
+    "description": "Create maria.demo@company.com only if the user does not already exist.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "User maria.demo@company.com created successfully."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\04_create_user_if_missing.png"
+  },
+  {
+    "step_id": "action_2_navigate_users",
+    "kind": "navigate_users",
+    "description": "Navigate to the Users page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\05_navigate_users.png"
+  },
+  {
+    "step_id": "action_2_search_user",
+    "kind": "search_user",
+    "description": "Search the Users page for maria.demo@company.com.",
+    "status": "completed",
+    "details": {
+      "email": "maria.demo@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\06_search_user.png"
+  },
+  {
+    "step_id": "action_2_ensure_user_exists",
+    "kind": "ensure_user_exists",
+    "description": "Stop if maria.demo@company.com does not exist.",
+    "status": "completed",
+    "details": {
+      "email": "maria.demo@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\07_ensure_user_exists.png"
+  },
+  {
+    "step_id": "action_2_navigate_licenses",
+    "kind": "navigate_licenses",
+    "description": "Navigate to the Licenses page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\08_navigate_licenses.png"
+  },
+  {
+    "step_id": "action_2_assign_license",
+    "kind": "assign_license",
+    "description": "Assign the pro license to maria.demo@company.com.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Pro license assigned to maria.demo@company.com."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_095953_223590\\screenshots\\09_assign_license.png"
+  }
+]

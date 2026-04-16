@@ -1,0 +1,5 @@
+[INFO] Instruction: reset password for maria.demo@company.com
+[INFO] Parser source: rules
+[INFO] Parsed actions: reset_password(maria.demo@company.com)
+[INFO] Step 1/5: Open the admin panel and log in with the admin credentials.
+[INFO] Logging in

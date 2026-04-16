@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Mock IT Admin Panel{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Mock IT Admin Panel</p>
+                <h1 class="brand-title">IT Support Console</h1>
+            </div>
+            {% if session.get("logged_in") %}
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('users') }}">Users</a>
+                <a href="{{ url_for('licenses') }}">Licenses</a>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <button type="submit" class="ghost-button">Logout</button>
+                </form>
+            </nav>
+            {% endif %}
+        </header>
+
+        <main class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <section class="flash-stack" aria-label="Notifications">
+                    {% for category, message in messages %}
+                    <article class="flash {{ category }}" role="status">{{ message }}</article>
+                    {% endfor %}
+                </section>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

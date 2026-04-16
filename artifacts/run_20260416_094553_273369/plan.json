@@ -1,0 +1,59 @@
+{
+  "parsed_instruction": {
+    "raw_instruction": "reset password for john@company.com",
+    "parser_source": "rules",
+    "reasoning_summary": [
+      "Detected a password reset request."
+    ],
+    "actions": [
+      {
+        "task": "reset_password",
+        "email": "john@company.com",
+        "name": null,
+        "license_type": null
+      }
+    ]
+  },
+  "planning_notes": [
+    "Detected a password reset request.",
+    "The agent will search for john@company.com before attempting a password reset."
+  ],
+  "steps": [
+    {
+      "step_id": "login",
+      "kind": "login",
+      "description": "Open the admin panel and log in with the admin credentials.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for john@company.com.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_ensure_user_exists",
+      "kind": "ensure_user_exists",
+      "description": "Stop if john@company.com does not exist.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_reset_password",
+      "kind": "reset_password",
+      "description": "Reset the password for john@company.com.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    }
+  ]
+}

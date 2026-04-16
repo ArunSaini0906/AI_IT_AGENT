@@ -1,0 +1,14 @@
+[INFO] Instruction: assign pro license to alice.wong@company.com
+[INFO] Parser source: rules
+[INFO] Parsed actions: assign_license(alice.wong@company.com)
+[INFO] Step 1/6: Open the admin panel and log in with the admin credentials.
+[INFO] Logging in
+[INFO] Step 2/6: Navigate to the Users page.
+[INFO] Navigating to Users page
+[INFO] Step 3/6: Search the Users page for alice.wong@company.com.
+[INFO] Searching for user alice.wong@company.com
+[INFO] Step 4/6: Stop if alice.wong@company.com does not exist.
+[INFO] Step 5/6: Navigate to the Licenses page.
+[INFO] Navigating to Licenses page
+[INFO] Step 6/6: Assign the pro license to alice.wong@company.com.
+[INFO] Assigning pro license to alice.wong@company.com

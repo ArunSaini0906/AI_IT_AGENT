@@ -1,0 +1,66 @@
+{
+  "parsed_instruction": {
+    "raw_instruction": "assign pro license to alice.wong@company.com",
+    "parser_source": "rules",
+    "reasoning_summary": [
+      "Detected a request to assign the pro license."
+    ],
+    "actions": [
+      {
+        "task": "assign_license",
+        "email": "alice.wong@company.com",
+        "name": null,
+        "license_type": "pro"
+      }
+    ]
+  },
+  "planning_notes": [
+    "Detected a request to assign the pro license.",
+    "The agent will confirm that alice.wong@company.com exists in the Users page before assigning a license."
+  ],
+  "steps": [
+    {
+      "step_id": "login",
+      "kind": "login",
+      "description": "Open the admin panel and log in with the admin credentials.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_ensure_user_exists",
+      "kind": "ensure_user_exists",
+      "description": "Stop if alice.wong@company.com does not exist.",
+      "payload": {
+        "email": "alice.wong@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_navigate_licenses",
+      "kind": "navigate_licenses",
+      "description": "Navigate to the Licenses page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_assign_license",
+      "kind": "assign_license",
+      "description": "Assign the pro license to alice.wong@company.com.",
+      "payload": {
+        "email": "alice.wong@company.com",
+        "license_type": "pro"
+      }
+    }
+  ]
+}

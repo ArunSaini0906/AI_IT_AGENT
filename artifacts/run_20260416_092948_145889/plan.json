@@ -1,0 +1,98 @@
+{
+  "parsed_instruction": {
+    "raw_instruction": "create user john@company.com and assign pro license",
+    "parser_source": "rules",
+    "reasoning_summary": [
+      "Detected a user creation request from the create/provision wording.",
+      "Detected a request to assign the pro license."
+    ],
+    "actions": [
+      {
+        "task": "create_user",
+        "email": "john@company.com",
+        "name": "John",
+        "license_type": null
+      },
+      {
+        "task": "assign_license",
+        "email": "john@company.com",
+        "name": null,
+        "license_type": "pro"
+      }
+    ]
+  },
+  "planning_notes": [
+    "Detected a user creation request from the create/provision wording.",
+    "Detected a request to assign the pro license.",
+    "Before creating john@company.com, the agent will search the Users page so it can skip creation if the user already exists.",
+    "The agent will confirm that john@company.com exists in the Users page before assigning a license."
+  ],
+  "steps": [
+    {
+      "step_id": "login",
+      "kind": "login",
+      "description": "Open the admin panel and log in with the admin credentials.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_1_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for john@company.com.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    },
+    {
+      "step_id": "action_1_create_user_if_missing",
+      "kind": "create_user_if_missing",
+      "description": "Create john@company.com only if the user does not already exist.",
+      "payload": {
+        "email": "john@company.com",
+        "name": "John"
+      }
+    },
+    {
+      "step_id": "action_2_navigate_users",
+      "kind": "navigate_users",
+      "description": "Navigate to the Users page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_2_search_user",
+      "kind": "search_user",
+      "description": "Search the Users page for john@company.com.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    },
+    {
+      "step_id": "action_2_ensure_user_exists",
+      "kind": "ensure_user_exists",
+      "description": "Stop if john@company.com does not exist.",
+      "payload": {
+        "email": "john@company.com"
+      }
+    },
+    {
+      "step_id": "action_2_navigate_licenses",
+      "kind": "navigate_licenses",
+      "description": "Navigate to the Licenses page.",
+      "payload": {}
+    },
+    {
+      "step_id": "action_2_assign_license",
+      "kind": "assign_license",
+      "description": "Assign the pro license to john@company.com.",
+      "payload": {
+        "email": "john@company.com",
+        "license_type": "pro"
+      }
+    }
+  ]
+}

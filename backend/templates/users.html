@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Users | Mock IT Admin Panel{% endblock %}
+
+{% block content %}
+<section class="split-layout">
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">User Management</p>
+                <h2>User Management</h2>
+            </div>
+        </div>
+        <form method="post" class="form-grid" aria-label="Create user form">
+            <div class="field">
+                <label for="user-email">Email</label>
+                <input id="user-email" name="email" type="email" required>
+            </div>
+            <div class="field">
+                <label for="user-name">Name</label>
+                <input id="user-name" name="name" type="text" required>
+            </div>
+            <button type="submit" class="primary-button">Create User</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Directory</p>
+                <h2>Managed users</h2>
+            </div>
+        </div>
+
+        <form method="get" class="search-form" aria-label="Search users form">
+            <div class="field grow">
+                <label for="search-users">Search Users</label>
+                <input id="search-users" name="q" type="text" value="{{ query }}" placeholder="Search by email or name">
+            </div>
+            <button type="submit" class="secondary-button">Search Users</button>
+        </form>
+
+        <div class="table-wrap">
+            <table aria-label="Managed users table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Password</th>
+                        <th>Licenses</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.password }}</td>
+                        <td>
+                            {% for assignment in user.licenses %}
+                            <span class="pill">{{ assignment.license_type }}</span>
+                            {% else %}
+                            <span class="muted">None</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            <form method="post" action="{{ url_for('reset_password') }}">
+                                <input type="hidden" name="email" value="{{ user.email }}">
+                                <button
+                                    type="submit"
+                                    class="ghost-button"
+                                    aria-label="Reset Password for {{ user.email }}"
+                                >
+                                    Reset Password
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No matching users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

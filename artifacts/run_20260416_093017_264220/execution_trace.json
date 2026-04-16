@@ -1,0 +1,95 @@
+[
+  {
+    "step_id": "login",
+    "kind": "login",
+    "description": "Open the admin panel and log in with the admin credentials.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Login successful."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\01_login.png"
+  },
+  {
+    "step_id": "action_1_navigate_users",
+    "kind": "navigate_users",
+    "description": "Navigate to the Users page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\02_navigate_users.png"
+  },
+  {
+    "step_id": "action_1_search_user",
+    "kind": "search_user",
+    "description": "Search the Users page for alice.wong@company.com.",
+    "status": "completed",
+    "details": {
+      "email": "alice.wong@company.com",
+      "exists": false
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\03_search_user.png"
+  },
+  {
+    "step_id": "action_1_create_user_if_missing",
+    "kind": "create_user_if_missing",
+    "description": "Create alice.wong@company.com only if the user does not already exist.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "User alice.wong@company.com created successfully."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\04_create_user_if_missing.png"
+  },
+  {
+    "step_id": "action_2_navigate_users",
+    "kind": "navigate_users",
+    "description": "Navigate to the Users page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\05_navigate_users.png"
+  },
+  {
+    "step_id": "action_2_search_user",
+    "kind": "search_user",
+    "description": "Search the Users page for alice.wong@company.com.",
+    "status": "completed",
+    "details": {
+      "email": "alice.wong@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\06_search_user.png"
+  },
+  {
+    "step_id": "action_2_ensure_user_exists",
+    "kind": "ensure_user_exists",
+    "description": "Stop if alice.wong@company.com does not exist.",
+    "status": "completed",
+    "details": {
+      "email": "alice.wong@company.com",
+      "exists": true
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\07_ensure_user_exists.png"
+  },
+  {
+    "step_id": "action_2_navigate_licenses",
+    "kind": "navigate_licenses",
+    "description": "Navigate to the Licenses page.",
+    "status": "completed",
+    "details": {},
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\08_navigate_licenses.png"
+  },
+  {
+    "step_id": "action_2_assign_license",
+    "kind": "assign_license",
+    "description": "Assign the enterprise license to alice.wong@company.com.",
+    "status": "completed",
+    "details": {
+      "messages": [
+        "Enterprise license assigned to alice.wong@company.com."
+      ]
+    },
+    "screenshot": "artifacts\\run_20260416_093017_264220\\screenshots\\09_assign_license.png"
+  }
+]
